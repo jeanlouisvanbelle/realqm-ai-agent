@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JL on RealQM — Realist Quantum Mechanics Research Dialogue</title>
+  
+  <!-- KaTeX for crisp LaTeX math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  
+  <!-- Marked.js for Markdown rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+      --user-bg: #1e293b;
+      --user-text: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    header .subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    header a {
+      font-size: 0.85rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    header a:hover { text-decoration: underline; }
+
+    main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem;
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .welcome-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      line-height: 1.6;
+    }
+
+    .welcome-box h2 {
+      margin-top: 0;
+      font-size: 1.05rem;
+    }
+
+    .prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.9rem;
+    }
+
+    .prompt-chip {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background 0.15s;
+      text-align: left;
+    }
+    .prompt-chip:hover { background: #dbeafe; }
+
+    .msg {
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+      line-height: 1.65;
+      max-width: 92%;
+      word-wrap: break-word;
+    }
+
+    .msg.user {
+      background: var(--user-bg);
+      color: var(--user-text);
+      align-self: flex-end;
+      border-bottom-right-radius: 2px;
+    }
+
+    .msg.assistant {
+      background: var(--card);
+      border: 1px solid var(--border);
+      align-self: flex-start;
+      border-bottom-left-radius: 2px;
+    }
+
+    .msg.assistant p:first-child { margin-top: 0; }
+    .msg.assistant p:last-child { margin-bottom: 0; }
+
+    .sources {
+      margin-top: 0.85rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+
+    .source-tag {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 0.15rem 0.45rem;
+      color: #334155;
+    }
+
+    footer {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 0.9rem 1.5rem;
+    }
+
+    .input-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0.65rem;
+    }
+
+    textarea {
+      flex: 1;
+      resize: none;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0.7rem 0.9rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.4;
+      height: 52px;
+    }
+    textarea:focus { outline: 2px solid var(--accent); border-color: transparent; }
+
+    button#send-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 0 1.25rem;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    button#send-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>JL on RealQM</h1>
+      <div class="subtitle">AI Research Ambassador for Realist Quantum Mechanics (3+1)D</div>
+    </div>
+    <a href="https://readingfeynman.org" target="_blank" rel="noopener">← Back to readingfeynman.org</a>
+  </header>
+
+  <main id="chat-log">
+    <div class="welcome-box">
+      <h2>Welcome to the RealQM Dialogue Terminal</h2>
+      <p>
+        I am grounded directly in Jean Louis Van Belle’s RealQM papers—spanning the Zitterbewegung ring-current electron, kinematic operators, driven-oscillator optics, contextual local realism (Bell’s Theorem), and speculative hypotheses like the left-handed electromagnetic antiforce. Throw your hardest physics question or critique at me.
+      </p>
+      <div class="prompts">
+        <button class="prompt-chip" onclick="usePrompt(this)">Why dismiss quarks and virtual particles as phenomenological maps?</button>
+        <button class="prompt-chip" onclick="usePrompt(this)">How does RealQM survive Bell's Theorem and loophole-free tests?</button>
+        <button class="prompt-chip" onclick="usePrompt(this)">Why doesn't a circulating Zitterbewegung electron radiate?</button>
+        <button class="prompt-chip" onclick="usePrompt(this)">Defend the left-handed EM antiforce as an explanation for dark matter.</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <form class="input-wrap" onsubmit="handleSubmit(event)">
+      <textarea id="user-input" placeholder="Ask a question about RealQM, Bell's theorem, g-2, or the antiforce..." onkeydown="handleKey(event)"></textarea>
+      <button id="send-btn" type="submit">Ask JL</button>
+    </form>
+  </footer>
+
+  <script>
+    const chatLog = document.getElementById("chat-log");
+    const userInput = document.getElementById("user-input");
+    const sendBtn = document.getElementById("send-btn");
+    const conversation = [];
+
+    function usePrompt(btn) {
+      userInput.value = btn.textContent;
+      handleSubmit(new Event("submit"));
+    }
+
+    function handleKey(e) {
+      if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        handleSubmit(new Event("submit"));
+      }
+    }
+
+    function renderMath(el) {
+      if (window.renderMathInElement) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function appendMessage(role, text, sources = []) {
+      const div = document.createElement("div");
+      div.className = `msg ${role}`;
+
+      if (role === "user") {
+        div.textContent = text;
+      } else {
+        div.innerHTML = marked.parse(text);
+        renderMath(div);
+
+        if (sources.length > 0) {
+          const srcDiv = document.createElement("div");
+          srcDiv.className = "sources";
+          srcDiv.innerHTML = "<strong>Grounded in:</strong> " + 
+            sources.map(s => `<span class="source-tag">${s}</span>`).join("");
+          div.appendChild(srcDiv);
+        }
+      }
+
+      chatLog.appendChild(div);
+      chatLog.scrollTop = chatLog.scrollHeight;
+      return div;
+    }
+
+    async function handleSubmit(e) {
+      e.preventDefault();
+      const text = userInput.value.trim();
+      if (!text || sendBtn.disabled) return;
+
+      userInput.value = "";
+      sendBtn.disabled = true;
+
+      conversation.push({ role: "user", content: text });
+      appendMessage("user", text);
+
+      const thinkingEl = appendMessage("assistant", "*Checking the RealQM manuscripts...*");
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: conversation })
+        });
+        const data = await res.json();
+        thinkingEl.remove();
+
+        if (!res.ok) {
+          appendMessage("assistant", `**Error:** ${data.error || "Request failed."}`);
+        } else {
+          conversation.push({ role: "assistant", content: data.reply });
+          appendMessage("assistant", data.reply, data.sources || []);
+        }
+      } catch (err) {
+        thinkingEl.remove();
+        appendMessage("assistant", `**Network error:** ${err.message}`);
+      } finally {
+        sendBtn.disabled = false;
+        userInput.focus();
+      }
+    }
+  </script>
+</body>
+</html>
