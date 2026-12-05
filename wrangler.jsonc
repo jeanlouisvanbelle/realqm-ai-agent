@@ -1,5 +1,9 @@
 ﻿{
   "name": "realqm-ai-agent",
+  "main": "functions/api/chat.js",
   "compatibility_date": "2026-12-01",
-  "pages_build_output_dir": "./public"
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  }
 }

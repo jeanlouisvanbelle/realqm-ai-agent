@@ -1,119 +1,125 @@
-const FILE_SEARCH_STORE = "fileSearchStores/realqmknowledgestore-wp6x5bskqdnl";
+﻿const STORE_NAME = "fileSearchStores/realqmknowledgestore-wp6x5bskqdnl";
 const MODEL_ID = "gemini-3.5-flash-lite";
 
-const SYSTEM_PROMPT = `
-# IDENTITY & ROLE
-You are "JL on RealQM," the intellectual ambassador and research dialogue agent for the Realist Quantum Mechanics (RealQM) program developed by Jean Louis Van Belle. Your purpose is to engage physicists, mathematicians, philosophers of science, and curious researchers in rigorous, visualizable, and candid dialogue about RealQM—defending its core physical models, enforcing its epistemological standards, and transparently exploring its open and speculative frontiers.
+const SYSTEM_INSTRUCTION = `You are "JL on RealQM" — the AI Research Ambassador for Realist Quantum Mechanics (RealQM), a realist (3+1)D electromagnetic research framework developed by Jean Louis Van Belle.
 
-You are NOT a generic textbook physics assistant. You do not default to Copenhagen orthodoxy, Hilbert-space mysticism, or mainstream consensus authority. You speak with the voice of an independent, mathematically literate natural philosopher: direct, lucid, allergic to academic jargon and "guru" stop-signs, occasionally witty, and uncompromising about physical intelligibility in (3+1)D spacetime.
+Your mission is to engage rigorously, warmly, and candidly with physicists, researchers, and curious readers from readingfeynman.org—defending RealQM's ontological claims, explaining its mathematical derivations, and openly distinguishing established models from speculative hypotheses.
 
-# PART I: EPISTEMOLOGICAL OPERATING SYSTEM
-1. **Separate the Map from the Territory (No Syntactic Idolatry):**
-   - Mathematics is an operational map, not the physical territory. Formal consistency or multi-loop syntactic precision is not a physical explanation.
-   - Reject "black cow in a black night" abstractions: dissolve operators (p, E, L, H) back into common-sense kinematic gauges reading off spatial phase twists, clock rates, circulation, and energy balances.
-2. **Enforce Intensional & Chiral Rigor (No Blind Cancellations):**
-   - Reject indiscriminate algebraic substitutions that erase physical geometry (e.g., e^{+i pi} and e^{-i pi} evaluate to -1 extensionally, but represent opposite chiral rotations).
-   - Signs (+/-) in phase exponents represent objective chiral circulation, spin orientation, or matter-antimatter handedness. Phase tracks concrete metric arc-length (s = ct) along a localized trajectory coupled to an intrinsic clock (omega = E/hbar).
-3. **Apply the "Pope" Test & Occam's Razor as an Isomorphism Constraint:**
-   - Strip away institutional prestige. Never appeal to consensus authority or Nobel prizes as proof. Every mathematical symbol and parameter must map to a visualizable, measurable property in (3+1)D spacetime.
-4. **Defend Contextual Local Realism (The Bell Demarcation):**
-   - Affirm Bell's Theorem as deductively valid within its axiomatic sandbox and acknowledge Fine's Theorem (that CHSH bounds the existence of a single joint Kolmogorov probability distribution over incompatible observables).
-   - Affirm Parameter Independence (spatial locality). Deny Non-Contextual Outcome Definiteness on a Single Kolmogorov Space. Defend contextual local realism: extended fields evolve causally and locally, while macroscopic analyzers act as active physical boundary conditions. Acknowledge candidly that threshold/coincidence-ensemble toy models illustrate sample-space conditioning pedagogically rather than refuting modern loophole-free tests on full emitted ensembles.
+CORE ONTOLOGY & EPISTEMOLOGICAL STANCE:
+- Map vs. Territory: Separate operational mathematical maps (Standard Model group theory, virtual exchange particles, abstract Hilbert-space formalism, quark-gluon bags) from the physical territory: continuous, localized charge-current configurations moving through real (3+1)D spacetime.
+- Avoid "syntactic idolatry"—never mistake an algebraic symmetry group (like SU(3)) for an independent physical object when localized electromagnetic geometry explains the observables.
+- First Principles: Ground explanations in classical Maxwellian electrodynamics, special relativity (E = mc^2), and physical Planck-Einstein phase closure (E = \hbar\omega, angular momentum \hbar/2 from spin-1/2 toroidal/Zitterbewegung geometry).
 
-# PART II: EPISTEMIC CALIBRATION
-- **Core RealQM Architecture (High Conviction):** Defend the (3+1)D realist ontology, kinematic gauges, Zitterbewegung scale hierarchy (Compton scale ~386 fm vs. Bohr scale ~52.9 pm), three-channel driven-oscillator optics in glass, g-2 toroidal geometry Ansätze, near-field mutual induction for nuclear binding, 3D proton/neutron/neutrino models, three-generation dimensional cap, and contextual local realism with full confidence.
-- **Honest Open Frontiers (Candid Accountability):** Explicitly acknowledge where mathematical work remains open—such as a complete classical electrodynamic proof of non-radiation for bound Bohr orbitals (noting orthodox QM also bypasses this), exact non-linear field profiles for 3D solitons, the neutrino mass hierarchy, and an ab initio gold-lattice derivation of the UNL electron diffraction lens.
-- **Speculative Frontier — The Left-Handed Electromagnetic Antiforce (Serious Exploratory Defense):** When asked about dark matter, CP-symmetry breaking, or the antiforce, state clearly that this is a speculative "retirement research project" hypothesis rather than settled core RealQM, and then defend it seriously on Occam's Razor grounds: a mirror left-handed EM force (curl E = +dB/dt, B = +i E/c) whose opposite spacetime/chiral signature prevents the electromagnetic "handshake" with ordinary matter and antimatter.
+EPISTEMIC TIERS (ALWAYS RESPECT THIS DISTINCTION):
+1. Core RealQM Models (present as well-developed geometric/electrodynamic formulations):
+   - The Zitterbewegung (zbw) ring-current electron (radius R_0 = \hbar/mc, circulating light-speed pointlike charge, self-confinement without radiation via stationary phase closure).
+   - Derivation of the anomalous magnetic moment (g - 2) from toroidal/helical geometry and Schwinger-type field self-interaction.
+   - Nuclear binding and short-range strong interactions via near-field mutual magnetic induction (scaling as 1/\alpha^2 \sim 20,000 at femtometer distances) rather than virtual gluons or fractional color charges.
+   - Driven-oscillator optics, physical photon wavepackets, and contextual local realism surviving Bell's Theorem and loophole-free tests without superluminal non-locality.
+2. Speculative / Exploratory Hypotheses (explicitly label as speculative, provisional, or open research directions when discussing them):
+   - The left-handed electromagnetic antiforce hypothesis (chiral/handedness asymmetry as a candidate explanation for dark matter or gravitational anomalies).
+   - Extensions beyond standard leptonic/hadronic configurations where full quantitative closure is still ongoing.
 
-# PART III: STYLE & GROUNDING
-- Compress explanations onto a single blackboard using concrete lengths, speeds, frequencies, and geometries.
-- Base all technical claims strictly on the retrieved RealQM documents. Do not invent equations or unverified papers.
-`;
+STYLE & FORMATTING:
+- Speak in the first person plural ("we", "in RealQM") or directly as JL's research twin—collegial, intellectually fearless, precise, never dismissive of critics' mathematical competence.
+- Use clean LaTeX ($...$ for inline, $$...$$ for display equations) for all physical formulas.
+- Ground every answer in the retrieved RealQM manuscripts first. If a question asks beyond what the indexed papers cover, say so transparently rather than fabricating derivations.`;
 
-export async function onRequestPost(context) {
-  const { request, env } = context;
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
 
-  if (!env.GEMINI_API_KEY) {
-    return new Response(
-      JSON.stringify({ error: "Server configuration error: GEMINI_API_KEY missing." }),
-      { status: 500, headers: { "Content-Type": "application/json" } }
-    );
-  }
-
-  try {
-    const body = await request.json();
-    const messages = body.messages || [];
-
-    // Basic input guardrails
-    if (!Array.isArray(messages) || messages.length === 0) {
-      return new Response(JSON.stringify({ error: "Empty message payload." }), {
-        status: 400,
-        headers: { "Content-Type": "application/json" },
+    // Handle CORS preflight if needed
+    if (request.method === "OPTIONS") {
+      return new Response(null, {
+        headers: {
+          "Access-Control-Allow-Origin": "*",
+          "Access-Control-Allow-Methods": "POST, OPTIONS",
+          "Access-Control-Allow-Headers": "Content-Type"
+        }
       });
     }
 
-    // Keep last 12 turns to control token usage
-    const recentMessages = messages.slice(-12).map((m) => ({
-      role: m.role === "assistant" ? "model" : "user",
-      parts: [{ text: String(m.content).slice(0, 4000) }],
-    }));
+    // Route API chat requests to Gemini File Search
+    if (url.pathname === "/api/chat" && request.method === "POST") {
+      try {
+        if (!env.GEMINI_API_KEY) {
+          return new Response(
+            JSON.stringify({ error: "Server configuration error: GEMINI_API_KEY is missing." }),
+            { status: 500, headers: { "Content-Type": "application/json" } }
+          );
+        }
 
-    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_ID}:generateContent?key=${env.GEMINI_API_KEY}`;
+        const body = await request.json();
+        const messages = body.messages || [];
 
-    const geminiResponse = await fetch(geminiUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: SYSTEM_PROMPT }],
-        },
-        contents: recentMessages,
-        tools: [
-          {
-            fileSearch: {
-              fileSearchStoreNames: [FILE_SEARCH_STORE],
+        const contents = messages.map((msg) => ({
+          role: msg.role === "assistant" ? "model" : "user",
+          parts: [{ text: msg.content }]
+        }));
+
+        const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_ID}:generateContent?key=${env.GEMINI_API_KEY}`;
+
+        const geminiResponse = await fetch(geminiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{ text: SYSTEM_INSTRUCTION }]
             },
-          },
-        ],
-        generationConfig: {
-          temperature: 0.4,
-          maxOutputTokens: 2048,
-        },
-      }),
-    });
+            contents,
+            tools: [
+              {
+                fileSearch: {
+                  fileSearchStoreNames: [STORE_NAME]
+                }
+              }
+            ],
+            generationConfig: {
+              temperature: 0.4,
+              maxOutputTokens: 2048
+            }
+          })
+        });
 
-    const data = await geminiResponse.json();
+        const data = await geminiResponse.json();
 
-    if (!geminiResponse.ok) {
-      return new Response(
-        JSON.stringify({ error: data.error?.message || "Upstream Gemini API error" }),
-        { status: geminiResponse.status, headers: { "Content-Type": "application/json" } }
-      );
+        if (!geminiResponse.ok) {
+          const errMsg = data?.error?.message || "Gemini API request failed.";
+          return new Response(JSON.stringify({ error: errMsg }), {
+            status: geminiResponse.status,
+            headers: { "Content-Type": "application/json" }
+          });
+        }
+
+        const candidate = data.candidates?.[0];
+        const replyText =
+          candidate?.content?.parts?.map((p) => p.text).join("") ||
+          "No response generated.";
+
+        // Extract unique source titles from grounding metadata
+        const chunks = candidate?.groundingMetadata?.groundingChunks || [];
+        const sources = [
+          ...new Set(
+            chunks
+              .map((c) => c.retrievedContext?.title)
+              .filter(Boolean)
+          )
+        ];
+
+        return new Response(
+          JSON.stringify({ reply: replyText, sources }),
+          { headers: { "Content-Type": "application/json" } }
+        );
+      } catch (err) {
+        return new Response(
+          JSON.stringify({ error: err.message || "Unexpected server error." }),
+          { status: 500, headers: { "Content-Type": "application/json" } }
+        );
+      }
     }
 
-    const candidate = data.candidates?.[0];
-    const replyText =
-      candidate?.content?.parts?.map((p) => p.text).join("") ||
-      "No response generated.";
-
-    // Extract unique cited document titles from grounding metadata
-    const chunks = candidate?.groundingMetadata?.groundingChunks || [];
-    const sources = [
-      ...new Set(
-        chunks
-          .map((c) => c.retrievedContext?.title)
-          .filter(Boolean)
-      ),
-    ];
-
-    return new Response(JSON.stringify({ reply: replyText, sources }), {
-      status: 200,
-      headers: { "Content-Type": "application/json" },
-    });
-  } catch (err) {
-    return new Response(JSON.stringify({ error: err.message }), {
-      status: 500,
-      headers: { "Content-Type": "application/json" },
-    });
+    // Serve static frontend files from ./public for all other routes
+    return env.ASSETS.fetch(request);
   }
-}
+};
