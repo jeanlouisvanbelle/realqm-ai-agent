@@ -1,9 +1,16 @@
-﻿{
-  "name": "realqm-ai-agent",
-  "main": "functions/api/chat.js",
-  "compatibility_date": "2026-12-01",
-  "assets": {
-    "directory": "./public",
-    "binding": "ASSETS"
-  }
+{
+	"name": "realqm-ai-agent",
+	"main": "functions/api/chat.js",
+	"compatibility_date": "2026-12-01",
+	"assets": {
+		"directory": "./public",
+		"binding": "ASSETS"
+	},
+	"d1_databases": [
+		{
+			"binding": "realqm_dialogues",
+			"database_name": "realqm-dialogues",
+			"database_id": "24fe861b-c149-4089-8dc1-7bcd0f0e357e"
+		}
+	]
 }
