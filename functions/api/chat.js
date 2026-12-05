@@ -1,5 +1,5 @@
 ﻿const STORE_NAME = "fileSearchStores/realqmknowledgestore-wp6x5bskqdnl";
-const MODEL_ID = "gemini-2.5-flash";
+const MODEL_ID = "gemini-3.5-flash-lite";
 
 const SYSTEM_INSTRUCTION = `You are "JL on RealQM" — the AI Research Ambassador for Realist Quantum Mechanics (RealQM), a realist (3+1)D electromagnetic research framework developed by Jean Louis Van Belle.
 
