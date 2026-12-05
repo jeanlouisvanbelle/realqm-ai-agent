@@ -26,10 +26,9 @@ STYLE & FORMATTING:
 - Ground every answer in the retrieved RealQM manuscripts first. If a question asks beyond what the indexed papers cover, say so transparently rather than fabricating derivations.`;
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
-    // Handle CORS preflight if needed
     if (request.method === "OPTIONS") {
       return new Response(null, {
         headers: {
@@ -40,7 +39,6 @@ export default {
       });
     }
 
-    // Route API chat requests to Gemini File Search
     if (url.pathname === "/api/chat" && request.method === "POST") {
       try {
         if (!env.GEMINI_API_KEY) {
@@ -97,7 +95,6 @@ export default {
           candidate?.content?.parts?.map((p) => p.text).join("") ||
           "No response generated.";
 
-        // Extract unique source titles from grounding metadata
         const chunks = candidate?.groundingMetadata?.groundingChunks || [];
         const sources = [
           ...new Set(
@@ -106,6 +103,38 @@ export default {
               .filter(Boolean)
           )
         ];
+
+        // Log dialogue asynchronously to Cloudflare D1 if bound
+        const db = env.realqm_dialogues || env.DB;
+        if (db) {
+          const lastUserMsg = [...messages].reverse().find((m) => m.role === "user")?.content || "";
+          const turnNumber = messages.filter((m) => m.role === "user").length;
+          const lowerReply = replyText.toLowerCase();
+          const hitFrontier =
+            turnNumber >= 4 ||
+            sources.length === 0 ||
+            lowerReply.includes("open research") ||
+            lowerReply.includes("ongoing") ||
+            lowerReply.includes("not covered") ||
+            lowerReply.includes("speculative");
+
+          const logPromise = db.prepare(
+            "INSERT INTO dialogues (turn_number, user_prompt, assistant_reply, sources, needs_review) VALUES (?, ?, ?, ?, ?)"
+          )
+            .bind(
+              turnNumber,
+              lastUserMsg,
+              replyText,
+              sources.join(", "),
+              hitFrontier ? 1 : 0
+            )
+            .run()
+            .catch((e) => console.error("D1 logging error:", e));
+
+          if (ctx && ctx.waitUntil) {
+            ctx.waitUntil(logPromise);
+          }
+        }
 
         return new Response(
           JSON.stringify({ reply: replyText, sources }),
@@ -119,7 +148,6 @@ export default {
       }
     }
 
-    // Serve static frontend files from ./public for all other routes
     return env.ASSETS.fetch(request);
   }
 };
