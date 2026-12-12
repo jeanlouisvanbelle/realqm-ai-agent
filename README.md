@@ -9,7 +9,7 @@ Rather than defaulting to textbook Copenhagen or QFT consensus, the agent answer
 
 ---
 
-## 1. System Architecture
+## System Architecture
 
 The application uses a **serverless, stateless micro-architecture** with zero continuously running virtual servers and near-zero operational overhead:
 
@@ -28,3 +28,5 @@ The application uses a **serverless, stateless micro-architecture** with zero co
                                                        [Cloudflare D1 SQLite Database]                       [Google AI Studio / Gemini Cloud]
                                                        • Table: realqm-dialogues                             • Model: gemini-3.5-flash-lite
                                                        • Logs prompts, replies & flags                       • Vector Store: 5 RealQM PDFs
+
+For more details: see the companion paper on ResearchGate: https://www.researchgate.net/publication/418875249_Grounding_Large_Language_Models_in_Independent_Research 
